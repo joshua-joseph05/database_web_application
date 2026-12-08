@@ -1,0 +1,133 @@
+{
+  "Runners": [],
+  "Race": [
+    {
+      "race_id": 1,
+      "distance": 5.0,
+      "date": "2027-01-23",
+      "time": "09:00",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 4,
+      "distance": 5.0,
+      "date": "2026-11-08",
+      "time": "08:30",
+      "location": "Riverside Park"
+    },
+    {
+      "race_id": 5,
+      "distance": 10.0,
+      "date": "2026-11-08",
+      "time": "09:00",
+      "location": "Riverside Park"
+    },
+    {
+      "race_id": 6,
+      "distance": 5.0,
+      "date": "2026-11-15",
+      "time": "08:00",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 7,
+      "distance": 21.1,
+      "date": "2026-11-22",
+      "time": "07:30",
+      "location": "Lakeside Trail"
+    },
+    {
+      "race_id": 8,
+      "distance": 10.0,
+      "date": "2027-01-23",
+      "time": "09:00",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 9,
+      "distance": 5.0,
+      "date": "2026-11-08",
+      "time": "08:00",
+      "location": "Lakeside Trail"
+    },
+    {
+      "race_id": 10,
+      "distance": 5.0,
+      "date": "2026-11-15",
+      "time": "08:30",
+      "location": "Lakeside Trail"
+    },
+    {
+      "race_id": 11,
+      "distance": 5.0,
+      "date": "2026-11-15",
+      "time": "07:30",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 12,
+      "distance": 10.0,
+      "date": "2026-11-22",
+      "time": "08:30",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 13,
+      "distance": 5.0,
+      "date": "2027-01-23",
+      "time": "08:00",
+      "location": "Riverside Park"
+    },
+    {
+      "race_id": 14,
+      "distance": 15.0,
+      "date": "2026-11-15",
+      "time": "08:00",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 15,
+      "distance": 20.0,
+      "date": "2026-11-22",
+      "time": "07:30",
+      "location": "Lakeside Trail"
+    },
+    {
+      "race_id": 16,
+      "distance": 10.0,
+      "date": "2026-11-22",
+      "time": "08:00",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 17,
+      "distance": 15.0,
+      "date": "2026-11-22",
+      "time": "08:00",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 18,
+      "distance": 10.0,
+      "date": "2026-11-22",
+      "time": "07:30",
+      "location": "Memorial Stadium"
+    },
+    {
+      "race_id": 19,
+      "distance": 15.0,
+      "date": "2027-01-23",
+      "time": "08:30",
+      "location": "Riverside Park"
+    },
+    {
+      "race_id": 20,
+      "distance": 5.0,
+      "date": "2026-11-08",
+      "time": "08:00",
+      "location": "Memorial Stadium"
+    }
+  ],
+  "Registration": [],
+  "RaceResults": []
+}

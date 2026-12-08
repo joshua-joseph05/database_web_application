@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block pagetitle %}{{ title }} · Race Registration{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>Distance, location, race date, and start time are loaded from the Race table.</p>
+  </div>
+</section>
+
+<form method="post" class="card form-grid">
+  {% if revision is defined %}<input type="hidden" name="revision" value="{{ revision }}">{% endif %}
+  <label>
+    Runner
+    <input type="text" name="runner_name" required value="{{ registration.runner_name if registration else '' }}">
+  </label>
+
+  <label>
+    Age
+    <input type="number" name="runner_age" min="1" required value="{{ registration.runner_age if registration and registration.runner_age is not none else '' }}">
+  </label>
+
+  <label>
+    Race distance (km)
+    <select name="distance" required>
+      <option value="">Select a distance</option>
+      {% for distance in distances %}
+      <option value="{{ distance }}" {% if registration and registration.distance|distance_value == distance %}selected{% endif %}>
+        {{ distance }} km
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Race location
+    <select name="location" required>
+      <option value="">Select a location</option>
+      {% for location in locations %}
+      <option value="{{ location }}" {% if registration and registration.location == location %}selected{% endif %}>
+        {{ location }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Race date
+    <select name="race_date" required>
+      <option value="">Select a race date</option>
+      {% for race_date in dates %}
+      <option value="{{ race_date }}" {% if registration and registration.race_date == race_date %}selected{% endif %}>
+        {{ race_date }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Start time
+    <select name="race_time" required>
+      <option value="">Select a start time</option>
+      {% for start_time in times %}
+      <option value="{{ start_time }}" {% if registration and registration.race_time == start_time %}selected{% endif %}>
+        {{ start_time }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>
+    Registration date
+    <input type="date" name="registration_date" required value="{{ registration.registration_date if registration else '' }}">
+  </label>
+
+  <label>
+    Bib number
+    <input type="number" name="bib_number" min="1" required value="{{ registration.bib_number if registration and registration.bib_number is not none else '' }}">
+  </label>
+
+  <fieldset>
+    <legend>Result (optional)</legend>
+    <div class="form-grid">
+      <label>
+        Finish time
+        <input type="text" name="finish_time" placeholder="00:25:30" value="{{ registration.finish_time or '' if registration else '' }}">
+      </label>
+      <label>
+        Overall place
+        <input type="number" name="overall_place" min="1" value="{{ registration.overall_place or '' if registration else '' }}">
+      </label>
+      <label>
+        Age-group place
+        <input type="number" name="age_group_place" min="1" value="{{ registration.age_group_place or '' if registration else '' }}">
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="form-actions">
+    <button type="submit" class="button">Save</button>
+    <a href="{{ url_for('registrations') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

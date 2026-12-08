@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block pagetitle %}Race Registration{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ url_for('registrations') }}">Race Registration</a>
+    <nav>
+      <a href="{{ url_for('registrations') }}" {% if request.endpoint in ['registrations', 'new_registration', 'edit_registration'] %}aria-current="page"{% endif %}>Registrations</a>
+      <a href="{{ url_for('report') }}" {% if request.endpoint == 'report' %}aria-current="page"{% endif %}>Report</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

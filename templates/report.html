@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block pagetitle %}Report · Race Registration{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div>
+    <h1>Results report</h1>
+    <p>Choose a date range, a location, a start time, and an age range. Leave a field blank to include every value. The location and start time lists are loaded from the Race table.</p>
+  </div>
+</section>
+
+<form method="get" class="card filters">
+  <label>
+    Race date from
+    <input type="date" name="date_from" value="{{ filters.date_from }}">
+  </label>
+  <label>
+    Race date to
+    <input type="date" name="date_to" value="{{ filters.date_to }}">
+  </label>
+  <label>
+    Location
+    <select name="location">
+      <option value="">All locations</option>
+      {% for place in locations %}
+      <option value="{{ place.location }}" {% if filters.location == place.location %}selected{% endif %}>
+        {{ place.location }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    Start time
+    <select name="start_time">
+      <option value="">All start times</option>
+      {% for slot in start_times %}
+      <option value="{{ slot.time }}" {% if filters.start_time == slot.time %}selected{% endif %}>
+        {{ slot.time }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>
+    Minimum age
+    <input type="number" name="age_from" min="1" value="{{ filters.age_from }}">
+  </label>
+  <label>
+    Maximum age
+    <input type="number" name="age_to" min="1" value="{{ filters.age_to }}">
+  </label>
+  <div class="form-actions">
+    <button type="submit" class="button">Run report</button>
+    <a href="{{ url_for('report') }}">Clear</a>
+  </div>
+</form>
+
+{% if stats %}
+<section class="stats">
+  <article>
+    <span>Registrations</span>
+    <strong>{{ stats.registration_count }}</strong>
+  </article>
+  <article>
+    <span>Average finish time</span>
+    <strong>{{ stats.avg_finish_time or "—" }}</strong>
+  </article>
+  <article>
+    <span>Average overall place</span>
+    <strong>{{ stats.avg_overall_place if stats.avg_overall_place is not none else "—" }}</strong>
+  </article>
+  <article>
+    <span>Results recorded</span>
+    <strong>{{ stats.recorded_share if stats.recorded_share is not none else "—" }}{% if stats.recorded_share is not none %}%{% endif %}</strong>
+  </article>
+</section>
+
+{% if rows %}
+<table>
+  <thead>
+    <tr>
+      <th>Runner</th>
+      <th>Age</th>
+      <th>Race</th>
+      <th>Location</th>
+      <th>Race date</th>
+      <th>Start</th>
+      <th>Bib</th>
+      <th>Finish time</th>
+      <th>Overall place</th>
+      <th>Age-group place</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.runner_name }}</td>
+      <td>{{ row.age }}</td>
+      <td>{{ row.distance|km }}</td>
+      <td>{{ row.location or "—" }}</td>
+      <td>{{ row.race_date }}</td>
+      <td>{{ row.race_time }}</td>
+      <td>{{ row.bib_number }}</td>
+      <td>{{ row.finish_time or "—" }}</td>
+      <td>{{ row.overall_place or "—" }}</td>
+      <td>{{ row.age_group_place or "—" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No registrations match these filters.</p>
+{% endif %}
+{% endif %}
+{% endblock %}
