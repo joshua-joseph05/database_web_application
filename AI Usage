@@ -1,3 +1,9 @@
 AI Usage
 
-I used Claude as an AI development assistant throughout the project. It helped me with generating and improving code snippets, writing SQL queries, debugging errors, explaining programming concepts, and providing suggestions for UI design and project structure. I independently designed the SQL table structures and determined how the UI should look, and I used Claude to help implement the UI according to my design. I reviewed, tested, and modified all AI-generated code to ensure its correctness and alignment with the project requirements. I verified SQL queries by executing them against the database and checking that the returned results matched the expected output. I also tested different inputs and scenarios to ensure that the queries and application features behaved correctly. I tested the UI by interacting with its different components and verifying that data was correctly retrieved, displayed, and updated in the database. If there were any errors or unexpected behavior, I debugged and modified the code and then retested it to make sure that the issues were resolved.
+I used Claude as an AI development assistant throughout the project. 
+It helped me with generating and improving code snippets, writing SQL queries, debugging errors, explaining programming concepts, and providing suggestions for UI design and project structure. 
+I independently designed the SQL table structures and determined how the UI should look, and I used Claude to help implement the UI according to my design. 
+I reviewed, tested, and modified all AI-generated code to ensure its correctness and alignment with the project requirements. 
+I verified SQL queries by executing them against the database and checking that the returned results matched the expected output. 
+I also tested different inputs and scenarios to ensure that the queries and application features behaved correctly. 
+I tested the UI by interacting with its different components and verifying that data was correctly retrieved, displayed, and updated in the database. 
