@@ -1,8 +1,8 @@
 AI Usage
 
 I used Claude as an AI development assistant throughout the project. 
-It helped me with generating and improving code snippets, writing SQL queries, debugging errors, explaining programming concepts, and providing suggestions for UI design and project structure. 
-I independently designed the SQL table structures and determined how the UI should look, and I used Claude to help implement the UI according to my design. 
+It helped me with generating and improving code snippets, writing SQL queries, debugging errors, explaining programming concepts, and assist with UI design. 
+I independently designed the SQL table structures and determined how the UI should look, and I used Claude to assist parts of the UI design like alignment. 
 I reviewed, tested, and modified all AI-generated code to ensure its correctness and alignment with the project requirements. 
 I verified SQL queries by executing them against the database and checking that the returned results matched the expected output. 
 I also tested different inputs and scenarios to ensure that the queries and application features behaved correctly. 
